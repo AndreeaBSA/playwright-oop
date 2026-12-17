@@ -197,12 +197,15 @@ test('9. Active rows', async ({ frParentPage }) => {
 const rowCountByEsid: { esid: string; count: number }[] = [
   { esid: 'ESID-100', count: 4 },
   { esid: automationAnchor.esid, count: 1 }
-]
+];
 
-const statusOnly: string[] = ['Active', 'Blocked'];
+const statusOnly: { status: string; expected: ExpectedCells }[] = [
+  { status: 'Active', expected: { status: 'Active' }},
+  { status: 'Pending', expected: { status: 'Pending' }},
+  { status: 'Blocked', expected: { status: 'Blocked' }},
+];
 
 type ExpectedCells = Record<string, string>;
-
 
 const singleRowByEsid: { esid: string; expected: FrParentRow }[] = [
 
@@ -245,11 +248,10 @@ test.describe('Middle-Parametrizabil', () => {
       await frParentPage.btnExecute.click();
       // expect
       await expect.poll(() => frParentPage.getRowCount()).toBe(1);
-      // for (const [column, value] of Object.entries(testCase.expected)) {
-      //   await expect(frParentPage.tableCell(0, column)).toHaveText(value);
-      // },
-
-        expect( await  frParentPage.readRow(0)).toEqual(testCase.expected)
+      for (const [column, value] of Object.entries(testCase.expected)) {
+        await expect(frParentPage.tableCell(0, column)).toHaveText(value);
+      }
+        expect( await frParentPage.readRow(0)).toEqual(testCase.expected)
     
     })
   }
@@ -259,21 +261,34 @@ test.describe('Middle-Parametrizabil', () => {
   //     x+=7 => x=x+7 x devine 10
 
   for ( const status of statusOnly) {
-    test(`Validation of ${status}`, async ({ frParentPage}) => {
+    test(`Validation of ${status.status}`, async ({ frParentPage}) => {
       await frParentPage.open(); // Exercitiu 2 Abstractizare: 4. fr_parent.spec.ts fara sapPage
-      await frParentPage.filterSTATUS.fill(status);
+      await frParentPage.filterSTATUS.fill(status.status);
       await frParentPage.btnExecute.click();
 
       //assert
       await expect(frParentPage.resultCount).toBeVisible();
+      // const rowCount = await frParentPage.getRowCount();
+      // expect(rowCount).toBeGreaterThan(1);
+      // for (let index = 0; index < rowCount; index++) {
+      //   console.log(rowCount);
+      //   await expect(frParentPage.tableCell(0, 'STATUS')).toContainText(status);
+      // }
+
+      await expect.poll(() => frParentPage.getRowCount()).toBeGreaterThan(0);
+
+    //   for (const [column, value] of Object.entries(status.expected)) {
+    //     await expect(frParentPage.tableCell(0, column)).toHaveText(value);
+    //   }
+    //     expect( await frParentPage.readRow(0)).toEqual(status)
+
+    // })
       const rowCount = await frParentPage.getRowCount();
-      expect(rowCount).toBeGreaterThan(1);
-      for (let index = 0; index < rowCount; index++) {
-        console.log(rowCount);
-        await expect(frParentPage.tableCell(0, 'STATUS')).toContainText(status);
-      }
-    })
-  }
+        for (let index = 0; index < rowCount; index++) {
+      await expect(frParentPage.tableCell(index, 'STATUS')).toHaveText(status.status);
+    }
+  });
+}
 
 
   for ( const rowNumber of rowCountByEsid) {
@@ -283,10 +298,17 @@ test.describe('Middle-Parametrizabil', () => {
       await frParentPage.btnExecute.click();
 
       //assert
-      await expect(frParentPage.resultCount).toBeVisible();
-      const rowCount = await frParentPage.getRowCount();
-      
-      await expect.poll(()=>frParentPage.getRowCount()).toBe(rowNumber.count);
+    //   await expect(frParentPage.resultCount).toBeVisible();
+    //   const rowCount = await frParentPage.getRowCount();
+    //   await expect.poll(()=>frParentPage.getRowCount()).toBe(rowNumber.count);
+    // })
+
+        await expect.poll(() => frParentPage.getRowCount()).toBe(1);
+      for (const [column, value] of Object.entries(rowNumber.expected)) {
+        await expect(frParentPage.tableCell(0, column)).toHaveText(value);
+      }
+        expect( await frParentPage.readRow(0)).toEqual(rowNumber.expected)
+    
     })
   }
 

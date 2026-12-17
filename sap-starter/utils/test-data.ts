@@ -18,6 +18,9 @@ export const tables = {
   mailCount: "/CFF/MAILCOUNT",
   frAudit: "/CFF/FR_AUDIT",
   caseNotes: "/CFF/CASE_NOTES",
+  contracts: "/CFF/CONTRACTS",
+  entItems: "/CFF/ENT_ITEMS", 
+  scheduledActions: "/CFF/SCHED_ACTIONS",
 };
 
 export const emptyGuid = "00000000000000000000000000000000";

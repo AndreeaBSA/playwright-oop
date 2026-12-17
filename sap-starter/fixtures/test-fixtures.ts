@@ -10,8 +10,11 @@ import { SapTableBrowserPage } from "../pages/SapTableBrowserPage.js";
 import { TableSelectionPage } from "../pages/TableSelectionPage.js";
 import { FrAuditPage } from "../pages/FrAuditPage.js";
 import { CaseNotesPage } from "../pages/CaseNotesPage.js";
+import { ContractsPage } from "../pages/ContractsPage.js";
+import { EntItemsPage } from "../pages/EntItemsPage.js";
+import { ScheduledActionsPage } from "../pages/ScheduledActionsPage.js";
 
-type Pages = {
+ type Pages = {
   sapPage: SapTableBrowserPage;
   commandBarPage: CommandBarPage;
   tableSelectionPage: TableSelectionPage;
@@ -23,6 +26,9 @@ type Pages = {
   mailCountPage: MailCountPage;
   frAuditPage: FrAuditPage;
   caseNotesPage: CaseNotesPage;
+  contractsPage: ContractsPage;
+  entItemsPage: EntItemsPage;
+  scheduledActionsPage: ScheduledActionsPage
 
 };
 
@@ -59,6 +65,15 @@ export const test = base.extend<Pages>({
   },
   caseNotesPage: async ({ page }, use) => {
     await use(new CaseNotesPage(page));
+  },
+  contractsPage: async ({ page }, use) => {
+    await use(new ContractsPage(page));
+  },
+  entItemsPage: async ({ page }, use) => {
+    await use(new EntItemsPage(page));
+  },
+  scheduledActionsPage: async ({ page }, use) => {
+    await use(new ScheduledActionsPage(page));
   },
 });
 
