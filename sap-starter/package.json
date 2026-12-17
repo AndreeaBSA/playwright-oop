@@ -3,8 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "scripts": {
+ "scripts": {
     "test": "playwright test -c playwright.config.ts",
+    "test:act": "playwright test --project=chromium --grep-invert @after-batch",
+    "test:verify": "playwright test --project=chromium --grep @after-batch",
     "test:ui": "playwright test -c playwright.config.ts --ui",
     "report": "playwright show-report"
   },
