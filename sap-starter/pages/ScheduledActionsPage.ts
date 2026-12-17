@@ -4,10 +4,10 @@ import { ScheduledActionRow } from "../models/ScheduledActionRow.js";
 
 export class ScheduledActionsPage extends TablePage {
   readonly tableName = tables.scheduledActions;
-  readonly columns = ["ACTION_TYPE", "TARGET_ITEM", "STATUS"];
+  readonly columns = ["ACTION_ID", "DOC_NO", "ACTION_TYPE", "TARGET_ITEM", "STATUS"];
  
-async searchContract(contractId: string) {
-  await this.executeTable(this.tableName, { CONTRACT_ID: contractId });
+async searchDocNo(docNo: string) {
+  await this.executeTable(this.tableName, { DOC_NO: docNo });
 }
 async readRow(rowIndex: number): Promise<ScheduledActionRow> {
   return {

@@ -113,3 +113,22 @@ test.describe("Middle",()=>{
 
 
 })
+
+
+test.describe("Experienced",()=>{
+
+   for(const c of contractCases){
+      test(`${c.contractId} ${c.title} schelduled ale ultimul document`,async ({scheduledActionsPage})=>{
+
+        const lastDocument=c.expected.documents[c.expected.documents.length-1];
+        await scheduledActionsPage.open();
+
+        await scheduledActionsPage.searchDocNo(lastDocument.docNo);
+          await expect(scheduledActionsPage.resultCount).toHaveText(`${c.expected.actions.length} rows`);
+          expect(await scheduledActionsPage.readRows()).toEqual(c.expected.actions);
+       
+      })
+   }
+
+
+})

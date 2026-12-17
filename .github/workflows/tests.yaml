@@ -1,0 +1,37 @@
+on:
+  push:
+    branches: [main]
+  pull_request:
+defaults:
+  run:
+    working-directory: sap-starter
+jobs:
+  act:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install app
+        run: npm ci
+        working-directory: sap-ui
+      - name: Install tests
+        run: npm ci
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Run act tests
+        run: npm run test:act
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-act
+          path: sap-starter/playwright-report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: run-data
+          path: sap-starter/run-data
+          if-no-files-found: error
